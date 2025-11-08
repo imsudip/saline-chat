@@ -18,4 +18,15 @@ export const chatModels: ChatModel[] = [
     description:
       "Uses advanced chain-of-thought reasoning for complex problems",
   },
+  {
+    id: "deepseek-v3-0324",
+    name: "DeepSeek Chat V3 0324",
+    description: "Advanced chat model with enhanced context understanding",
+  },
+  // DeepSeek V3.2 Exp Thinking Original	deepseek-v3.2-exp-thinking-original
+  {
+    id: "deepseek-v3.2-exp-thinking-original",
+    name: "DeepSeek V3.2 Exp Thinking Original",
+    description: "Experimental model for advanced reasoning and thinking tasks",
+  },
 ];

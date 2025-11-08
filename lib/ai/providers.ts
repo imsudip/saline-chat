@@ -1,10 +1,21 @@
-import { gateway } from "@ai-sdk/gateway";
+// import { createOpenAI } from "@ai-sdk/openai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import {
   customProvider,
   extractReasoningMiddleware,
   wrapLanguageModel,
 } from "ai";
 import { isTestEnvironment } from "../constants";
+
+// const openaiprovider = createOpenAI({
+//   apiKey: process.env.OPEN_AI_API_KEY,
+// });
+
+const nanoGptProvider = createOpenAICompatible({
+  name: "nanogpt",
+  apiKey: process.env.NANO_GPT_API_KEY,
+  baseURL: "https://nano-gpt.com/api/v1",
+});
 
 export const myProvider = isTestEnvironment
   ? (() => {
@@ -24,13 +35,14 @@ export const myProvider = isTestEnvironment
       });
     })()
   : customProvider({
+      fallbackProvider: nanoGptProvider,
       languageModels: {
-        "chat-model": gateway.languageModel("xai/grok-2-vision-1212"),
+        "chat-model": nanoGptProvider("gpt-5-mini"),
         "chat-model-reasoning": wrapLanguageModel({
-          model: gateway.languageModel("xai/grok-3-mini"),
+          model: nanoGptProvider("gpt-5-mini"),
           middleware: extractReasoningMiddleware({ tagName: "think" }),
         }),
-        "title-model": gateway.languageModel("xai/grok-2-1212"),
-        "artifact-model": gateway.languageModel("xai/grok-2-1212"),
+        "title-model": nanoGptProvider("gpt-5-mini"),
+        "artifact-model": nanoGptProvider("gpt-5-mini"),
       },
     });

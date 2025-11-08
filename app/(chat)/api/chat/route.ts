@@ -179,6 +179,10 @@ export async function POST(request: Request) {
 
     const stream = createUIMessageStream({
       execute: ({ writer: dataStream }) => {
+        console.log(
+          `Starting chat stream for chat ${id} with model ${selectedChatModel}`
+        );
+        console.log(myProvider.languageModel(selectedChatModel));
         const result = streamText({
           model: myProvider.languageModel(selectedChatModel),
           system: systemPrompt({ selectedChatModel, requestHints }),
